@@ -72,3 +72,15 @@ O agente recebeu especialização em **Segurança da Informação / análise def
 - Adicionada dentro de `## Skills` a subseção `## Security Skills`, vinculando `vulnerability-analysis` e os gatilhos de uso (vulnerabilidades, riscos, falhas de segurança, boas práticas e análise defensiva).
 
   
+## Estrutura do repositório
+
+```text
+sql-security-ia-hermes-agent/
+├── Images/                      # Capturas de ecrã e evidências visuais
+├── vulnerability-analysis/        # Skill defensiva enviada na raiz do repositório
+│   ├── README.md                # Resumo, objetivo e fluxo em 5 passos
+│   └── SKILL.md                 # Frontmatter, gatilhos, 6 etapas e regras éticas
+├── README.md                    # Documentação consolidada do projeto
+├── app.py                       # Script/cenário de laboratório analisado
+└── security-basics.md           # Base de conceitos de segurança
+```
