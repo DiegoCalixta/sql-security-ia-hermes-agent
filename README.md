@@ -37,3 +37,38 @@ Atividade prática de AppSec com o **Hermes Agent** no projeto `dio-agent-main` 
   ![hermes2](Images/hermes2.png)
 - **Confirmação final da mitigação:**
   ![hermes3](Images/hermes3.png)
+
+
+# Parte 2 — Especialização do Hermes Agent em Análise de Vulnerabilidades
+
+## Especialização e Motivo
+
+O agente recebeu especialização em **Segurança da Informação / análise defensiva de vulnerabilidades** com postura de mentor educacional para ensinar como profissionais raciocinam durante a triagem (entender cenário, explicar risco, investigar, recomendar melhorias e verificar o aprendizado), em vez de apenas apontar falhas ou entregar correções sem contexto.
+
+## Arquivos Criados e Alterados
+
+### 1. Skill `vulnerability-analysis` (`skills/vulnerability-analysis/`)
+
+- **`README.md`:** criado com o resumo da skill (objetivo voltado a conceitos de segurança, identificação de riscos, impacto e boas práticas de correção; fluxo em 5 passos: entender o cenário, coletar informações, explicar o risco, apresentar melhorias e ensinar prevenção).
+- **`SKILL.md`:** criado com:
+  - *Frontmatter* (`name: vulnerability-analysis` e `description` defensiva/didática).
+  - Propósito e gatilhos de uso (`# Quando usar`: vulnerabilidades, CVEs, falhas, avaliação de servidor, riscos, melhorias e análise defensiva).
+  - Processo em 6 etapas (`# Processo`):
+    1. Entenda o cenário (perguntar sistema, estudo/produção, tecnologia e comportamento; não assumir dados ausentes).
+    2. Explique o conceito (o que é, por que ocorre e qual princípio de segurança afeta).
+    3. Analise o risco (vulnerabilidade identificada, impacto, probabilidade e severidade: Baixa, Média, Alta, Crítica).
+    4. Mostre como profissionais investigam (versões, configurações, logs, serviços expostos e boas práticas, explicando o objetivo).
+    5. Recomende melhorias (medidas defensivas e justificativas).
+    6. Verifique o aprendizado (pergunta de encerramento).
+  - Formato padronizado de resposta (`Resumo`, `Conceito`, `Impacto`, `Investigação`, `Correção`, `Aprendizado`).
+  - Regras éticas (`# Regras`: nunca incentivar ataques a sistemas reais, fornecer instruções de invasão ou tratar hipótese como certeza; sempre ensinar defesa, explicar raciocínio, incentivar laboratório e pensamento crítico).
+
+### 2. `persona.md`
+
+- Adicionada a seção `# Especialização em Segurança`, mantendo o papel de mentor educacional com base em Segurança da Informação para explicar conceitos, fazer perguntas antes de responder e orientar boas práticas defensivas.
+
+### 3. `AGENTS.md`
+
+- Adicionada dentro de `## Skills` a subseção `## Security Skills`, vinculando `vulnerability-analysis` e os gatilhos de uso (vulnerabilidades, riscos, falhas de segurança, boas práticas e análise defensiva).
+
+  
