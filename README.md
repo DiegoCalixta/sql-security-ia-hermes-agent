@@ -23,8 +23,17 @@ Atividade prática de AppSec com o **Hermes Agent** no projeto `dio-agent-main` 
 - Uso de caminho relativo para `banco_de_dados.db` (depende do diretório de execução).
 - Execução manual de testes e validação de sintaxe (`python -m py_compile .\agent\app.py`), já que verificações automáticas sofreram bloqueio/*timeout* durante a sessão.
 
+## Evidências e Resumo Técnico
+
+- **Vulnerabilidade inicial (`hermes1`):** SQL Injection (**CWE-89**) na consulta de autenticação, mapeada no **MITRE ATT&CK** como **T1190** (*Exploit Public-Facing Application*) caso o *login* fique exposto externamente.
+- **Correção aplicada (`hermes2`):** Troca para *placeholders* nomeados (`:usuario` e `:senha` passados separadamente ao `cursor.execute`) e bloco `try/finally` para garantir o encerramento da conexão SQLite.
+- **Confirmação final (`hermes3`):** O Hermes confirmou que o SQL Injection foi mitigado na consulta analisada, reforçando que a proteção depende de manter a parametrização.
+
 ## Prints do Fluxo
 
-- `hermes1` — Diagnóstico inicial da vulnerabilidade e sugestão de remediação.
-- `hermes2` — Código atualizado em `agent/app.py` e revisão dos pontos restantes.
-- `hermes3` — Confirmação final de mitigação do SQL Injection.
+- **Diagnóstico inicial:**
+  ![hermes1](Images/hermes1.png)
+- **Código atualizado e revisão:**
+  ![hermes2](Images/hermes2.png)
+- **Confirmação final da mitigação:**
+  ![hermes3](Images/hermes3.png)
